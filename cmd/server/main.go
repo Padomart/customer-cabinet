@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"flag"
 	"fmt"
 	"net/http"
 	"os"
@@ -22,21 +23,26 @@ import (
 )
 
 func main() {
+	healthcheck := flag.Bool("healthcheck", false, "check the running server and exit")
+	flag.Parse()
 	log := zerolog.New(os.Stdout).With().Timestamp().Logger()
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
-	if err := run(ctx, log); err != nil {
-		log.Fatal().Err(err).Msg("server stopped")
+	if err := run(ctx, log, *healthcheck); err != nil {
+		log.Fatal().Err(err).Msg("command failed")
 	}
 }
 
-func run(ctx context.Context, log zerolog.Logger) error {
+func run(ctx context.Context, log zerolog.Logger, healthcheck bool) error {
 	port := os.Getenv("PORT")
 	if port == "" {
 		port = "8080"
 	}
 	if n, err := strconv.ParseUint(port, 10, 16); err != nil || n == 0 {
 		return fmt.Errorf("invalid PORT %q", port)
+	}
+	if healthcheck {
+		return checkHealth(ctx, port)
 	}
 	repo, err := repository.New(assets.Files)
 	if err != nil {
@@ -50,7 +56,8 @@ func run(ctx context.Context, log zerolog.Logger) error {
 		return err
 	}
 	server := &http.Server{
-		Addr: ":" + port, Handler: router,
+		Addr:              "0.0.0.0:" + port,
+		Handler:           router,
 		ReadHeaderTimeout: 5 * time.Second,
 		WriteTimeout:      15 * time.Second,
 		IdleTimeout:       60 * time.Second,
@@ -73,4 +80,24 @@ func run(ctx context.Context, log zerolog.Logger) error {
 		defer cancel()
 		return server.Shutdown(shutdown)
 	}
+}
+
+func checkHealth(ctx context.Context, port string) error {
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, "http://127.0.0.1:"+port+"/healthz", nil)
+	if err != nil {
+		return err
+	}
+	client := &http.Client{
+		Timeout:       2 * time.Second,
+		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse },
+	}
+	res, err := client.Do(req)
+	if err != nil {
+		return err
+	}
+	defer res.Body.Close()
+	if res.StatusCode != http.StatusOK {
+		return fmt.Errorf("healthcheck: %s", res.Status)
+	}
+	return nil
 }

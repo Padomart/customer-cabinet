@@ -2,6 +2,8 @@ module github.com/Padomart/customer-cabinet
 
 go 1.23.0
 
+toolchain go1.27.4
+
 require (
 	github.com/gin-gonic/gin v1.10.1
 	github.com/rs/zerolog v1.34.0

@@ -1,0 +1,25 @@
+services:
+  cabinet:
+    build: .
+    environment:
+      PORT: "${PORT:-8080}"
+    ports:
+      - "127.0.0.1:${PORT:-8080}:${PORT:-8080}"
+    restart: unless-stopped
+
+  caddy:
+    image: caddy:2.11.9-alpine
+    profiles: [https]
+    depends_on:
+      cabinet:
+        condition: service_healthy
+    command: ["caddy", "reverse-proxy", "--from", "${DOMAIN:-localhost}", "--to", "cabinet:${PORT:-8080}"]
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - caddy_data:/data
+    restart: unless-stopped
+
+volumes:
+  caddy_data:

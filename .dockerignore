@@ -1,0 +1,10 @@
+.git
+.github
+.env
+**/node_modules
+bin
+web/dist/*
+!web/dist/.gitkeep
+**/.DS_Store
+assets/brief.md
+assets/positions.csv
