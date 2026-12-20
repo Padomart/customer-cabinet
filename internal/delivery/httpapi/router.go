@@ -23,9 +23,6 @@ func New(service usecase.Service, files fs.FS, log zerolog.Logger) (*gin.Engine,
 	if err != nil {
 		return nil, err
 	}
-	if _, err := fs.Stat(dist, "index.html"); err != nil {
-		return nil, err
-	}
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()
 	router.RedirectTrailingSlash = false

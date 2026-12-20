@@ -1,0 +1,184 @@
+.heading, .badges, .badges > span, .amount, .summary h2, .shipping p {
+  display: flex;
+  align-items: center;
+}
+
+.heading { gap: 12px 24px; flex-wrap: wrap; margin-bottom: 2px; }
+.badges { gap: 8px 10px; flex-wrap: wrap; }
+.badges > span {
+  gap: 7px;
+  border-radius: 24px;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 550;
+  line-height: 1.4;
+}
+
+.working { background: #e1ecff; color: #1c50bf; }
+.success { background: var(--green-soft); color: var(--green); }
+.waiting, .preliminary { background: var(--amber-soft); color: var(--amber); }
+.neutral { background: #e5eaf1; color: #41536b; }
+
+.overview { border-color: #d6e1f4; }
+.next {
+  display: grid;
+  grid-template-columns: 148px 1fr auto;
+  align-items: center;
+  gap: 26px;
+  padding: 20px 32px 20px 20px;
+  background: linear-gradient(108deg, #e2edff, #eff5ff 52%, #e8f1ff);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.next img { width: 100%; }
+.instructions { max-width: 620px; color: #344660; text-wrap: pretty; }
+.instructions h2 { margin-bottom: 6px; color: var(--ink); font-size: 22px; }
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin-top: 10px;
+  font-size: 13px;
+  color: #4f607a;
+}
+.note svg { margin-top: 2px; }
+.invoice { display: grid; justify-items: center; gap: 9px; }
+.invoice span { color: var(--muted); font-size: 14px; }
+
+.steps {
+  list-style: none;
+  padding: 24px 30px;
+  border-top: 1px solid #dce6f8;
+  display: flex;
+  align-items: center;
+}
+
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 550;
+  font-size: 15px;
+  line-height: 1.35;
+}
+
+.steps li:not(:last-child) { flex: auto; }
+.steps li:not(:last-child)::after {
+  content: '';
+  height: 2px;
+  background: #dbe2ed;
+  flex: 1 0 20px;
+  margin: 0 18px 0 8px;
+}
+.steps .done:not(:last-child)::after { background: #a9dacc; }
+.marker {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 14px;
+  font-weight: 650;
+}
+.done .marker { color: white; background: #12805c; }
+.done svg { stroke-width: 2.7; }
+.current { color: #1d50c9; }
+.steps .current { font-weight: 650; }
+.current .marker { background: var(--blue); color: white; box-shadow: 0 0 0 4px var(--blue-soft); }
+.upcoming { color: var(--muted); }
+.upcoming .marker { border: 1.5px solid #bdc8da; background: #f8fafd; }
+
+.summary {
+  display: grid;
+  grid-template-columns: 21% 43% 36%;
+  padding-block: var(--pad);
+}
+.summary > div { padding-inline: clamp(20px, 2.2vw, 36px); }
+.summary > div + div { border-left: 1px solid var(--line); }
+.summary h2 { font-size: 15px; color: #42536d; gap: 9px; font-weight: 550; letter-spacing: 0; line-height: 1.4; }
+.summary h2 svg { color: var(--blue); }
+.value { font-size: 29px; font-weight: 700; letter-spacing: -.025em; line-height: 1.25; }
+.value span { font-size: 20px; font-weight: 550; color: var(--muted); }
+.count p, .amount { margin-top: 10px; }
+.count progress {
+  display: block;
+  margin-top: 15px;
+  width: 100%;
+  height: 7px;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #e3e9f4;
+  accent-color: var(--blue);
+}
+.count progress::-webkit-progress-bar { background: #e3e9f4; }
+.count progress::-webkit-progress-value { background: var(--blue); border-radius: 6px; }
+.count progress::-moz-progress-bar { background: var(--blue); border-radius: 6px; }
+.amount { gap: 8px 14px; flex-wrap: wrap; }
+.preliminary { padding: 4px 9px; border-radius: 7px; font-size: 13px; font-weight: 600; }
+.explanation { font-size: 14px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+.empty { font-size: 18px; font-weight: 600; }
+.shipping p { margin-top: 11px; gap: 10px; font-size: 15px; }
+.shipping p + p { margin-top: 8px; }
+.shipping strong {
+  white-space: nowrap;
+  background: #f0f4fb;
+  color: #30425f;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+@media (max-width: 1150px) {
+  .next { grid-template-columns: 116px 1fr auto; gap: 18px; padding-inline: 18px 24px; }
+  .steps { padding-inline: 22px; }
+  .steps li { font-size: 14px; gap: 8px; }
+  .steps li:not(:last-child)::after { margin: 0 12px 0 4px; }
+  .summary { grid-template-columns: 20% 42% 38%; }
+  .summary > div { padding-inline: 18px; }
+  .shipping p { font-size: 14px; }
+}
+
+@media (max-width: 1000px) {
+  .next { grid-template-columns: 1fr auto; padding: 20px; }
+  .next img { display: none; }
+  .instructions h2 { font-size: 20px; }
+  .steps { align-items: flex-start; padding: 20px 12px; }
+  .steps li { flex: 1; flex-direction: column; text-align: center; position: relative; padding-inline: 6px; }
+  .steps li:not(:last-child) { flex: 1; }
+  .steps li:not(:last-child)::after { position: absolute; top: 14px; left: calc(50% + 24px); width: calc(100% - 48px); margin: 0; }
+  .summary { grid-template-columns: 30% 70%; }
+  .summary .shipping { display: flex; flex-wrap: wrap; gap: 10px 24px; grid-column: 1 / -1; border: none; margin-top: 16px; }
+  .shipping h2 { width: 100%; }
+  .shipping p, .shipping p + p { margin: 0; }
+}
+
+@media (max-width: 700px) {
+  .heading { display: grid; }
+  .badges > span { font-size: 13px; padding: 6px 10px; gap: 6px; }
+  .next { display: block; position: relative; padding: var(--pad); }
+  .next img { display: block; width: 76px; position: absolute; top: 5px; right: 12px; }
+  .instructions h2 { padding: 5px 80px 9px 0; }
+  .instructions > p:not(.note) { font-size: 15px; }
+  .invoice { justify-items: stretch; text-align: center; margin-top: 16px; gap: 7px; }
+  .invoice span { font-size: 13px; }
+  .steps { flex-direction: column; gap: 20px; padding: 20px var(--pad); }
+  .steps li { flex-direction: row; text-align: left; padding: 0; gap: 12px; font-size: 15px; }
+  .steps li:not(:last-child)::after { width: 2px; height: 20px; top: 100%; left: 14px; }
+  .summary { display: block; padding: 0; }
+  .summary > div { padding: var(--pad); }
+  .summary > div + div { border-left: 0; border-top: 1px solid var(--line); }
+  .count { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .count p { margin: 0; font-size: 22px; }
+  .count p span { font-size: 17px; }
+  .count progress { grid-column: 1 / -1; margin-top: 12px; }
+  .summary .shipping { margin: 0; }
+  .shipping p { gap: 8px; }
+  .shipping strong { font-size: 13px; padding: 3px 6px; }
+  .total h2 { align-items: flex-start; }
+  .value { font-size: 25px; }
+  .amount { column-gap: 10px; }
+  .preliminary { font-size: 12px; }
+}
