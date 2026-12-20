@@ -1,0 +1,6 @@
+.DS_Store
+/bin/
+/web/node_modules/
+/web/dist/
+*.test
+.env
