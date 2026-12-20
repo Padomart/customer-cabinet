@@ -125,7 +125,10 @@ func presentInvoice(o domain.Order, state domain.DemoState) invoiceView {
 		Note: o.Invoice.Note,
 		URL:  "/api/orders/" + url.PathEscape(o.Number) + "/invoice?state=" + url.QueryEscape(string(state)),
 	}
-	if state == domain.DemoComplete {
+	switch state {
+	case domain.DemoPartialPaid:
+		inv.DemoNotice = "Оплата показана только в демо. В исходном PDF указан статус «не оплачено»."
+	case domain.DemoComplete:
 		inv.DemoNotice = "В PDF 9 позиций, в реальной системе здесь был бы пересобранный счёт."
 	}
 	return inv

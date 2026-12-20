@@ -131,6 +131,9 @@ func TestOrders(t *testing.T) {
 			} else if inv.Number != "" || inv.URL != "" {
 				t.Fatalf("invoice should not exist: %+v", inv)
 			}
+			if strings.Contains(inv.DemoNotice, "не оплачено") != (tt.state == "partial_paid") {
+				t.Fatalf("unexpected payment notice for %s: %q", tt.state, inv.DemoNotice)
+			}
 			if tt.state == "complete" && (!strings.Contains(v.Items[9].Offer.SupplierName, "демо") ||
 				!strings.Contains(inv.DemoNotice, "пересобранный счёт")) {
 				t.Fatal("missing demo notice")
